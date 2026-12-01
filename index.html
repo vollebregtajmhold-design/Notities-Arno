@@ -16,15 +16,19 @@
     --muted:#D6E0D6;--accent:#7FA87F;--accent-light:#26371F;
     --danger:#FFA07F;--radius:14px;--font:'Inter',system-ui,sans-serif;
     --field-bg:#1F2C34;--field-border:var(--surface);
+    --note-border:var(--surface);
+    --outer:#0B141A;
   }
   [data-theme="light"]{
-    --bg:#F4F8F6;--surface:#DCF0E4;--border:#0B141A;--text:#1B2B23;
-    --muted:#5C7468;--accent:#2E8B57;--accent-light:#C5E8D4;
+    --bg:#FAF8F4;--surface:#f3efe6;--border:#0B141A;--text:#26231F;
+    --muted:#6A645A;--accent:#2E7D4F;--accent-light:#E3D9C8;
     --danger:#C0452B;
-    --field-bg:#FFFFFF;--field-border:#BFD8CB;
+    --field-bg:#FFFFFF;--field-border:#D6CFC2;
+    --note-border:#B9AE9C;
+    --outer:#6d747a;
   }
-  body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:22px;line-height:1.5;min-height:100vh}
-  .wrap{max-width:520px;margin:0 auto;padding:1.25rem 1rem 4rem}
+  body{background:var(--outer);color:var(--text);font-family:var(--font);font-size:22px;line-height:1.5;min-height:100vh}
+  .wrap{max-width:520px;margin:0 auto;padding:1.25rem 1rem 4rem;background:var(--bg);min-height:100vh}
   .logo{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
   .page-title{font-size:26px;font-weight:600;margin-bottom:1rem}
   .card{background:var(--field-bg);border:2px solid var(--field-border);border-radius:var(--radius);padding:1rem;margin-bottom:1rem}
@@ -50,7 +54,7 @@
   .search-row{display:flex;gap:8px;margin-bottom:1rem}
   .search-row input{margin:0}
   .search-row select{margin:0;width:auto;flex-shrink:0}
-  .note{background:var(--surface);border:none;border-radius:var(--radius);padding:.2rem .8rem;margin-bottom:2px;position:relative;transition:transform .2s, opacity .2s;touch-action:pan-y}
+  .note{background:var(--surface);border:1.5px solid var(--note-border);border-radius:var(--radius);padding:.2rem .8rem;margin-bottom:4px;position:relative;transition:transform .2s, opacity .2s;touch-action:pan-y}
   .note.swiping{transition:none}
   .cat-chip{background:var(--field-bg);border:1px solid var(--field-border);border-radius:10px;padding:6px 12px;margin-bottom:4px;font-size:14px;color:var(--muted);position:relative;transition:transform .2s, opacity .2s;touch-action:pan-y}
   .cat-chip.swiping{transition:none}
@@ -62,6 +66,63 @@
   .reminder-btn.set{color:#FFD166}
   .reminder-edit{display:flex;gap:8px;align-items:center;margin-top:6px}
   .reminder-edit input{flex:1;font-size:16px;padding:8px}
+  .note-actions{display:contents}
+  .notes-head{display:none}
+  .d-short{display:none}
+  .cat-group{display:flex;align-items:center;gap:10px;padding:8px 12px;cursor:pointer;font-weight:600;font-size:18px;background:var(--accent-light);color:var(--text);border-bottom:1px solid var(--note-border);user-select:none}
+  .cat-group:hover{filter:brightness(0.97)}
+  .cat-select{display:none}
+  .drag-handle{display:none}
+  .cat-count{margin-left:auto;font-weight:400;font-size:14px;color:var(--muted)}
+
+  /* Alleen desktop: tabelweergave. Mobiel blijft ongewijzigd. */
+  @media (min-width: 900px) and (pointer: fine){
+    .wrap{max-width:1000px;min-height:0;margin-bottom:2rem;padding-bottom:1.25rem}
+    .notes-head{
+      display:grid;grid-template-columns:70px 150px 1fr 200px;
+      background:#b7b7b7;color:#1B1B1B;font-weight:600;font-size:18px;
+      border-bottom:1px solid var(--note-border);
+    }
+    #table-frame{
+      border-left:6px solid #7AB648;border-right:6px solid #7AB648;
+      border-top:10px solid #1B5EBE;border-bottom:10px solid #E8007D;
+      box-shadow:0 16px 28px rgba(0,0,0,.65);
+    }
+    [data-theme="light"] .wrap{--note-border:#555}
+    [data-theme="light"] .cat-group{background:#d3d3d3;color:#1B1B1B}
+    [data-theme="dark"] .notes-head{background:#2E3F47;color:#fff}
+    .notes-head span{padding:8px 8px;font-size:16px;border-right:1px solid var(--note-border)}
+    .notes-head span:last-child{border-right:none}
+    #notes-list{border:none}
+    .note{
+      display:grid;grid-template-columns:70px 150px 1fr 200px;
+      padding:0;margin:0;border:none;border-radius:0;
+      border-bottom:1px solid var(--note-border);
+    }
+    .note-head{display:contents}
+    .note-head .spacer{display:none}
+    .note-date,.note-cat,.note-text,.note-actions{grid-row:1;padding:6px 8px;border-right:1px solid var(--note-border);min-width:0}
+    .note-date{grid-column:1;font-size:15px;align-self:stretch;display:flex;align-items:center}
+    .note-cat{display:none}
+    .cat-select{
+      display:block;grid-row:1;grid-column:2;align-self:stretch;width:100%;min-width:0;
+      font-size:16px;padding:6px 26px 6px 8px;border:none;border-right:1px solid var(--note-border);
+      border-radius:0;background-color:transparent;color:var(--text);cursor:pointer;
+      background-position:right 8px center;
+    }
+    .cat-select:hover{background-color:var(--accent-light)}
+    .cat-select option{background:var(--field-bg);color:var(--text)}
+    .note-text{grid-column:3;font-size:20px}
+    .drag-handle{display:inline-flex;margin-right:auto;cursor:grab;font-size:22px;line-height:1;color:var(--muted);padding:0 4px;user-select:none}
+    .drag-handle:active{cursor:grabbing}
+    .note.dragging{opacity:.4}
+    .note.drop-above{box-shadow:inset 0 3px 0 var(--accent)}
+    .note.drop-below{box-shadow:inset 0 -3px 0 var(--accent)}
+    .note-actions{grid-column:4;display:flex;align-items:center;justify-content:flex-end;align-self:stretch;gap:6px;border-right:none}
+    .d-full{display:none}
+    .d-short{display:inline}
+    .reminder-edit{grid-column:1 / -1;grid-row:2;padding:6px 12px;margin:0;border-top:1px solid var(--note-border)}
+  }
   .note-head .spacer{flex:1}
   .icon-btn{border:none;background:transparent;color:var(--muted);font-size:18px;padding:2px 4px;line-height:1;cursor:pointer;flex-shrink:0;display:inline-flex;align-items:center}
   .note-text{font-size:22px;white-space:pre-wrap;word-break:break-word}
@@ -103,7 +164,10 @@
 
   <div id="empty-cats"></div>
 
-  <div id="notes-list"><div class="loading">Laden...</div></div>
+  <div id="table-frame">
+    <div id="notes-head" class="notes-head"><span>Datum</span><span>Categorie</span><span>Notitie</span><span></span></div>
+    <div id="notes-list"><div class="loading">Laden...</div></div>
+  </div>
 </div>
 
 <script type="module">
@@ -263,6 +327,12 @@ window.addNote = async function() {
   renderNotes();
 };
 
+window.moveNote = async function(id, categorie) {
+  await updateDoc(doc(db, 'persoonlijke_notities', id), { categorie });
+  await loadNotes();
+  renderNotes();
+};
+
 window.shareNote = async function(id) {
   const n = allNotes.find(n => n.id === id);
   if (!n) return;
@@ -401,7 +471,8 @@ window.renderNotes = function() {
   // Categorie filter vullen
   const cats = [...new Set(allNotes.map(n => n.categorie).filter(c => c))].sort();
   const catSel = document.getElementById('filter-cat');
-  const curCat = firstRender ? '__geen__' : catSel.value;
+  const isDesktop = window.matchMedia('(min-width: 900px) and (pointer: fine)').matches;
+  const curCat = firstRender ? (isDesktop ? '' : '__geen__') : catSel.value;
   firstRender = false;
   catSel.innerHTML = '<option value="">Alle categorieën</option><option value="__geen__"' + (curCat==='__geen__'?' selected':'') + '>Geen categorie</option>' + cats.map(c => `<option ${c===curCat?'selected':''} value="${c}">${c}</option>`).join('');
 
@@ -416,7 +487,14 @@ window.renderNotes = function() {
     return true;
   });
 
-  filtered.sort((a,b) => (b.vast?1:0) - (a.vast?1:0));
+  filtered.sort((a,b) => {
+    const p = (b.vast?1:0) - (a.vast?1:0);
+    if (p) return p;
+    const ha = typeof a.volgorde === 'number', hb = typeof b.volgorde === 'number';
+    if (ha && hb) return a.volgorde - b.volgorde;
+    if (ha !== hb) return ha ? 1 : -1;
+    return new Date(b.datum) - new Date(a.datum);
+  });
 
   const list = document.getElementById('notes-list');
   if (!filtered.length) {
@@ -424,17 +502,24 @@ window.renderNotes = function() {
     renderEmptyCategories();
     return;
   }
-  list.innerHTML = filtered.map(n => `
-    <div class="note" data-id="${n.id}">
+  const noteHtml = n => `
+    <div class="note" data-id="${n.id}" data-cat="${(n.categorie||'').replace(/"/g,'&quot;')}">
       <div class="note-head">
-        <span>${fmtDateTime(n.datum)}</span>
+        <span class="note-date" title="${fmtDateTime(n.datum)}"><span class="d-full">${fmtDateTime(n.datum)}</span><span class="d-short">${fmtDayMonth(n.datum)}</span></span>
         ${n.categorie ? `<span class="note-cat">${n.categorie}</span>` : ''}
+        <select class="cat-select" onchange="moveNote('${n.id}', this.value)" aria-label="Categorie">
+          <option value="">Geen categorie</option>
+          ${getAllCategories().map(c => `<option ${c===n.categorie?'selected':''}>${c}</option>`).join('')}
+        </select>
         <span class="spacer"></span>
+        <span class="note-actions">
+        <span class="drag-handle" title="Sleep om te verplaatsen" aria-hidden="true">≡</span>
         <button class="icon-btn reminder-btn ${n.herinnering?'set':''}" onclick="toggleReminder('${n.id}')" aria-label="Herinnering"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg></button>
         <button class="icon-btn pin-btn ${n.vast?'pinned':''}" onclick="togglePin('${n.id}')" aria-label="Vastpinnen"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16 12V4h1V2H7v2h1v8l-2 2v2h5.2v6h1.6v-6H18v-2l-2-2z"/></svg></button>
         <button class="icon-btn" onclick="shareNote('${n.id}')" aria-label="Delen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg></button>
         <button class="icon-btn" onclick="editNote('${n.id}')" aria-label="Bewerken">✎</button>
         <button class="icon-btn" onclick="deleteNote('${n.id}')" aria-label="Verwijderen">🗑</button>
+        </span>
       </div>
       <div class="note-text">${linkify(n.tekst)}</div>
       ${reminderEditId === n.id ? `
@@ -443,10 +528,35 @@ window.renderNotes = function() {
         <button class="icon-btn" onclick="saveReminder('${n.id}')" aria-label="Opslaan">✓</button>
         ${n.herinnering ? `<button class="icon-btn" onclick="clearReminder('${n.id}')" aria-label="Verwijderen">✕</button>` : ''}
       </div>` : ''}
-    </div>`).join('');
+    </div>`;
+
+  const grouped = window.matchMedia('(min-width: 900px) and (pointer: fine)').matches && !curCat && !zoek;
+  if (grouped) {
+    const groups = new Map();
+    filtered.forEach(n => {
+      const key = n.categorie || 'Geen categorie';
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(n);
+    });
+    list.innerHTML = [...groups.entries()].map(([name, items]) => {
+      const open = openGroups.has(name);
+      return `<div class="cat-group" onclick="toggleGroup(this.dataset.name)" data-name="${name.replace(/"/g,'&quot;')}">
+        <span>${name}</span><span class="cat-count">${items.length}</span>
+      </div>` + (open ? items.map(noteHtml).join('') : '');
+    }).join('');
+  } else {
+    list.innerHTML = filtered.map(noteHtml).join('');
+  }
 
   attachSwipe();
+  attachDrag();
   renderEmptyCategories();
+};
+
+const openGroups = new Set();
+window.toggleGroup = function(name){
+  if (openGroups.has(name)) openGroups.delete(name); else openGroups.add(name);
+  renderNotes();
 };
 
 function removeWithUndo(id, note){
@@ -480,6 +590,86 @@ window.clearSearchOnBlur = function(){
   const zoekEl = document.getElementById('zoek');
   if (zoekEl.value) { zoekEl.value = ''; renderNotes(); }
 };
+
+let dragId = null, dragCat = null;
+
+function clearDropMarks(){
+  document.querySelectorAll('.drop-above,.drop-below').forEach(x => x.classList.remove('drop-above','drop-below'));
+}
+
+function attachDrag(){
+  document.querySelectorAll('.note').forEach(el => {
+    const handle = el.querySelector('.drag-handle');
+    if (!handle) return;
+    handle.addEventListener('mousedown', () => { el.draggable = true; });
+    el.addEventListener('mouseup', () => { if (!dragId) el.draggable = false; });
+
+    el.addEventListener('dragstart', e => {
+      if (!el.draggable) { e.preventDefault(); return; }
+      dragId = el.dataset.id; dragCat = el.dataset.cat;
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', dragId);
+      el.classList.add('dragging');
+    });
+    el.addEventListener('dragend', () => {
+      el.draggable = false; el.classList.remove('dragging');
+      dragId = null; dragCat = null; clearDropMarks();
+    });
+    el.addEventListener('dragover', e => {
+      if (!dragId || el.dataset.id === dragId || el.dataset.cat !== dragCat) return;
+      e.preventDefault();
+      const r = el.getBoundingClientRect();
+      const below = e.clientY > r.top + r.height / 2;
+      clearDropMarks();
+      el.classList.add(below ? 'drop-below' : 'drop-above');
+    });
+    el.addEventListener('drop', e => {
+      if (!dragId || el.dataset.id === dragId || el.dataset.cat !== dragCat) return;
+      e.preventDefault();
+      const r = el.getBoundingClientRect();
+      const below = e.clientY > r.top + r.height / 2;
+      const id = dragId, target = el.dataset.id;
+      clearDropMarks();
+      reorderNote(id, target, below);
+    });
+  });
+}
+
+async function ensureAllOrder(){
+  const missing = allNotes.filter(n => typeof n.volgorde !== 'number')
+    .sort((a,b) => new Date(b.datum) - new Date(a.datum));
+  if (!missing.length) return;
+  const have = allNotes.filter(n => typeof n.volgorde === 'number').map(n => n.volgorde);
+  const min = have.length ? Math.min(...have) : 0;
+  missing.forEach((n, i) => { n.volgorde = min - 1000 * (missing.length - i); });
+  await Promise.all(missing.map(n => updateDoc(doc(db, 'persoonlijke_notities', n.id), { volgorde: n.volgorde })));
+}
+
+async function reorderNote(id, targetId, below){
+  await ensureAllOrder();
+  const cat = dragCatForReorder(targetId);
+  const ids = [...document.querySelectorAll('.note')]
+    .filter(r => r.dataset.cat === cat).map(r => r.dataset.id)
+    .filter(x => x !== id);
+  const idx = ids.indexOf(targetId) + (below ? 1 : 0);
+  const get = x => (allNotes.find(n => n.id === x) || {}).volgorde;
+  const prev = idx > 0 ? get(ids[idx-1]) : undefined;
+  const next = idx < ids.length ? get(ids[idx]) : undefined;
+  let nv;
+  if (typeof prev === 'number' && typeof next === 'number') nv = (prev + next) / 2;
+  else if (typeof prev === 'number') nv = prev + 1000;
+  else if (typeof next === 'number') nv = next - 1000;
+  else nv = 0;
+  const n = allNotes.find(x => x.id === id);
+  if (n) n.volgorde = nv;
+  renderNotes();
+  await updateDoc(doc(db, 'persoonlijke_notities', id), { volgorde: nv });
+}
+
+function dragCatForReorder(targetId){
+  const t = document.querySelector('.note[data-id="' + targetId + '"]');
+  return t ? t.dataset.cat : '';
+}
 
 function attachSwipe(){
   document.querySelectorAll('.note').forEach(el => {
@@ -531,6 +721,11 @@ function attachSwipe(){
       }
     });
   });
+}
+
+function fmtDayMonth(iso) {
+  const d = new Date(iso);
+  return String(d.getDate()).padStart(2,'0') + '-' + String(d.getMonth()+1).padStart(2,'0');
 }
 
 function fmtDateTime(iso) {
